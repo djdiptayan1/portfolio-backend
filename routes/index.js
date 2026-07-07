@@ -8,6 +8,7 @@ const skillsRoutes = require('./skills.route');
 const socialsRoutes = require('./socials.route');
 const testimonialsRoutes = require('./testimonials.route');
 const certificationsRoutes = require('./certifications.route');
+const contactRoutes = require('./contact.route');
 
 // Health check route
 router.get('/health', (req, res) => {
@@ -25,5 +26,6 @@ router.use('/skills', skillsRoutes);
 router.use('/socials', socialsRoutes);
 router.use('/testimonials', testimonialsRoutes);
 router.use('/certifications', certificationsRoutes);
+router.use('/contact', contactRoutes);
 
 module.exports = router;

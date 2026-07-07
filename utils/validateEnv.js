@@ -14,6 +14,17 @@ const envSchema = Joi.object({
     DB_NAME: Joi.string()
         .required()
         .description('Database name is required'),
+    RESEND_API_KEY: Joi.string()
+        .required()
+        .description('Resend API key is required for the contact form'),
+    CONTACT_TO_EMAIL: Joi.string()
+        .email({ tlds: false })
+        .required()
+        .description('Destination email for contact form submissions is required'),
+    CONTACT_FROM_EMAIL: Joi.string()
+        .email({ tlds: false })
+        .required()
+        .description('Verified sender email for the contact form is required'),
 }).unknown();
 
 const validateEnv = () => {
