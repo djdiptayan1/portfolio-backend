@@ -39,6 +39,11 @@ const projectSchema = new mongoose.Schema({
         type: Boolean,
         required: true
     },
+    // Display flags, edited directly in the database.
+    clientWork: { type: Boolean, default: false },
+    showOnHome: { type: Boolean, default: false },
+    hidden: { type: Boolean, default: false },
+    client: { name: String, need: String, built: String },
     slug: {
         type: String,
         required: true,

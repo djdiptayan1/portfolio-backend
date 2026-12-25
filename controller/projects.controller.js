@@ -7,7 +7,7 @@ const { HTTP_STATUS } = require('../constants');
 const getAllProjects = asyncHandler(async (req, res) => {
     const { type, feature } = req.query;
 
-    const filter = {};
+    const filter = { hidden: { $ne: true } };
     if (type) filter.type = type;
     if (feature !== undefined) filter.feature = feature === 'true';
 
@@ -21,7 +21,7 @@ const getAllProjects = asyncHandler(async (req, res) => {
 });
 
 const getFeaturedProjects = asyncHandler(async (req, res) => {
-    const projects = await Projects.find({ feature: true })
+    const projects = await Projects.find({ feature: true, hidden: { $ne: true } })
         .lean()
         .sort({ priority: 1 });
 
